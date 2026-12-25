@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { readLines, unpack } from './index-file.js';
 import { byCountry, byRole, newest, pick } from './pick.js';
 import { page, readme } from './render.js';
@@ -10,7 +10,7 @@ export function makePages(all, { base, builtAt, now = builtAt }) {
   const jobs = pick(all, { now, days: DAYS });
   const roles = byRole(jobs).filter(r => r.jobs.length >= 5), countries = byCountry(jobs);
   const shared = { base, builtAt, roles, countries };
-  const files = [['site/index.html', page({ ...shared, front: true, path: '', title: 'New remote jobs, updated every day', heading: 'New remote jobs, updated every day', intro: `${jobs.length.toLocaleString('en')} remote jobs posted in the last seven days, straight from the companies' own job boards.`, jobs: newest(jobs, PER_PAGE, 2) })]];
+  const files = [['site/index.html', page({ ...shared, front: true, path: '', title: 'New remote jobs, updated every day', heading: 'New remote jobs, every day', intro: `${jobs.length.toLocaleString('en')} remote jobs posted in the last seven days, straight from the companies' own job boards.`, jobs: newest(jobs, PER_PAGE, 2) })]];
   for (const [dir, groups, title] of [['jobs', roles, g => `Remote jobs: ${g.name}`], ['in', countries, g => `Remote jobs in ${/^(United|Netherlands|Philippines|Czech)/.test(g.name) ? 'the ' : ''}${g.name}`]]) for (const g of groups) {
     files.push([`site/${dir}/${g.slug}.html`, page({ ...shared, up: '../', path: `${dir}/${g.slug}.html`, title: `${title(g)} (${g.jobs.length.toLocaleString('en')} new this week)`, heading: title(g), intro: `${g.jobs.length.toLocaleString('en')} posted in the last seven days, straight from the companies' own job boards.${g.jobs.length > PER_PAGE ? ' These are the newest.' : ''}`, jobs: newest(g.jobs, PER_PAGE) })]);
   }
@@ -42,6 +42,7 @@ if (import.meta.main) {
     if (total < 200) throw new Error(`Only ${total} remote jobs found, so the pages were left as they are`);
     rmSync('site', { recursive: true, force: true });
     for (const d of ['site/jobs', 'site/in']) mkdirSync(d, { recursive: true });
+    cpSync('assets', 'site/assets', { recursive: true });
     for (const [path, text] of files) writeFileSync(path, text);
     console.log(`${total} remote jobs on ${files.length - 3} pages.`);
   } catch (e) { console.error(e.message); process.exitCode = 1; }

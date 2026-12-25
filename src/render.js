@@ -1,4 +1,5 @@
 import { pay, place } from './pick.js';
+import { scene } from './scene.js';
 
 export const TOOLS = { remote: 'https://apify.com/coppery_guardian/remote-jobs', all: 'https://apify.com/coppery_guardian/company-jobs' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -8,39 +9,36 @@ const day = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month
 const long = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const count = n => n.toLocaleString('en');
 
-const CSS = `:root{--bg:#f4f6f7;--card:#fff;--ink:#14181b;--soft:#59646c;--line:#dce2e6;--link:#a80d0b;--mark:#c8100e}
-@media(prefers-color-scheme:dark){:root{--bg:#131719;--card:#1b2124;--ink:#e9edef;--soft:#9aa6ae;--line:#2c3539;--link:#ff8f86;--mark:#e5433c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,header,footer{max-width:760px;margin:0 auto;padding:0 16px}header{padding-top:28px}a{color:var(--link)}
-.home{font-weight:700;color:var(--ink);text-decoration:none}.home::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--mark);margin-right:.45em}
-h1{font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;margin:20px 0 8px;text-wrap:balance}h2{font-size:1.15rem;margin:36px 0 10px}p{margin:0 0 12px}.soft{color:var(--soft)}
-.jobs{list-style:none;margin:20px 0 0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px}.jobs li{padding:13px 16px;border-top:1px solid var(--line)}.jobs li:first-child{border-top:0}
-.jobs a{font-weight:600;text-decoration:none;overflow-wrap:anywhere}.jobs a:hover{text-decoration:underline}.jobs div{color:var(--soft);font-size:.93rem;overflow-wrap:anywhere}.jobs b{color:var(--ink);font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}.links a{display:block;padding:7px 12px;background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.95rem}.links a:hover{border-color:var(--mark)}.links span{color:var(--soft)}
-.more{margin:28px 0 0;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mark);border-radius:10px}.more p:last-child{margin:0}
-footer{padding-top:28px;padding-bottom:40px;color:var(--soft);font-size:.9rem}`;
-
-const row = j => `<li><a href="${esc(j.jobUrl)}" rel="nofollow noopener">${esc(j.title)}</a><div><b>${esc(j.company)}</b> · ${esc([place(j), pay(j), day(j.postedAt)].filter(Boolean).join(' · '))}</div></li>`;
-const pills = (list, dir) => `<ul class="links">${list.map(g => `<li><a href="${dir}${g.slug}.html">${esc(g.name)} <span>${count(g.jobs.length)}</span></a></li>`).join('')}</ul>`;
-const OFFER = `<div class="more"><p><strong>Need all of them?</strong> This page shows the newest few. <a href="${TOOLS.remote}">Remote Jobs</a> searches every remote opening in the list and gives you pay, skills, seniority and the full job text as a spreadsheet or through an API. You pay per job. For office and hybrid jobs too, use <a href="${TOOLS.all}">Career Site Jobs</a>.</p><p class="soft">Both are made by the same people as this page.</p></div>`;
+const link = (g, dir) => `<li><a href="${dir}${g.slug}.html">${esc(g.name)} <span>${count(g.jobs.length)}</span></a></li>`;
+const links = (list, dir) => `<ul class="go">${list.map(g => link(g, dir)).join('')}</ul>`;
+const row = j => `<li><a href="${esc(j.jobUrl)}" rel="nofollow noopener"><div><strong>${esc(j.title)}</strong><span>${esc(j.company)}</span></div><span>${esc(place(j))}</span><span class="pay">${esc(pay(j))}</span></a></li>`;
+const weekday = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+function byDay(jobs) {
+  const days = new Map();
+  for (const j of jobs) { const d = weekday(j.postedAt); if (!days.has(d)) days.set(d, []); days.get(d).push(j); }
+  return [...days].map(([d, list]) => `<h3>${d}</h3><ul class="jobs">${list.map(row).join('\n')}</ul>`).join('\n');
+}
+const OFFER = `<section class="offer"><div class="wrap"><div><h2>Need the full list?</h2><p>This page shows the newest few. Our two search tools go through every opening and give you pay, skills, seniority and the full job text, as a spreadsheet or through an API. You pay per job.</p></div><div><a href="${TOOLS.remote}">Remote Jobs on Apify<small>Every remote opening, by title and country</small></a><a href="${TOOLS.all}">Career Site Jobs on Apify<small>Office and hybrid jobs too</small></a></div></div></section>`;
 
 /** One page. `up` is the way back to the front page. */
 export function page({ title, heading, intro, jobs, base, path, up = '', builtAt, roles, countries, front = false }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
-<meta name="description" content="${esc(intro)}"><link rel="canonical" href="${esc(base + path)}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23c8100e'/%3E%3C/svg%3E"><style>${CSS}</style></head>
-<body><header><a class="home" href="${up || './'}">New Remote Jobs</a></header><main><h1>${esc(heading)}</h1><p>${esc(intro)}</p><p class="soft">Updated ${long(builtAt)}. Links go to the company's own job page.</p>
-${front ? `<h2>By job</h2>${pills(roles, 'jobs/')}<h2>Newest</h2>` : ''}<ul class="jobs">${jobs.map(row).join('\n')}</ul>
-${OFFER}${front ? '' : `<h2>Other jobs</h2>${pills(roles, `${up}jobs/`)}`}<h2>By country</h2>${pills(countries, `${up}in/`)}</main>
-<footer>Jobs are read once a day from the companies' public job boards. A job can close during the day. Not connected to the companies listed.</footer></body></html>
+<meta name="description" content="${esc(intro)}"><link rel="canonical" href="${esc(base + path)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(intro)}"><meta property="og:image" content="${esc(base)}assets/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8l7-6 7 6v7H1z' fill='%23c20f71'/%3E%3C/svg%3E"><link rel="stylesheet" href="${up}assets/style.css"></head>
+<body><header class="hero${front ? '' : ' small'}">${scene}<div class="wrap"><a class="home" href="${up || './'}">New remote jobs</a><h1>${esc(heading)}</h1><p>${esc(intro)}</p></div></header>
+<main><div class="wrap">${front ? `<h2>Pick your line of work</h2>${links(roles, 'jobs/')}` : ''}<h2>${front ? 'Posted most recently' : 'Newest first'}</h2>${byDay(jobs)}</div>
+${OFFER}<div class="wrap">${front ? '' : `<h2>Other lines of work</h2>${links(roles, `${up}jobs/`)}`}${countries.length ? `<h2>By country</h2>${links(countries, `${up}in/`)}` : ''}</div></main>
+<footer class="wrap"><p>Updated ${long(builtAt)}. Jobs are read once a day from the companies' public job boards, and every link goes to the company's own job page. A job can close during the day. This page is made by the people behind the two tools above and is not connected to the companies listed.</p></footer></body></html>
 `;
 }
 
 const table = jobs => `| Job | Company | Where | Pay | Posted |\n| --- | --- | --- | --- | --- |\n${jobs.map(j => `| [${md(j.title)}](${mdUrl(j.jobUrl)}) | ${md(j.company)} | ${md(place(j))} | ${md(pay(j))} | ${day(j.postedAt)} |`).join('\n')}`;
 
 export function readme({ total, jobs, groups, roles, countries, base, builtAt }) {
-  return `# New remote jobs, updated every day
+  return `[![A person working at the window of a house by the sea](assets/banner.png)](${base})
+
+# New remote jobs, updated every day
 
 **${count(total)} remote jobs** were posted in the last seven days on the job boards of the companies we follow. This list shows the newest. Every link goes to the company's own job page, not to another job site.
 
