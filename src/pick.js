@@ -1,4 +1,4 @@
-import { countryName } from './country.js';
+import { countryName, plain } from './country.js';
 
 // Left out: job sites that repost, paid surveys, and insurance agencies with thousands of copies of one advert.
 const SKIPPED = new Set(['lever jobgether', 'lever usasurveyjob', 'lever aogarciaagency', 'lever globalelitecareers']);
@@ -42,7 +42,7 @@ export function pick(jobs, { now = Date.now(), days = 7 } = {}) {
   for (const job of jobs) {
     if (!job.postedAt || job.postedAt < now - days * 864e5 || job.postedAt > now + 864e5) continue;
     if (!isRemote(job) || SKIPPED.has(`${job.system} ${job.board}`) || NOT_A_JOB.test(job.title) || !LATIN.test(job.title) || !/^https:\/\//.test(job.jobUrl)) continue;
-    const key = `${job.system} ${job.board} ${job.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}`, first = found.get(key);
+    const key = plain(`${job.company} | ${job.title}`), first = found.get(key);
     if (!first) { found.set(key, { ...job, countries: [...job.countries] }); continue; }
     for (const c of job.countries) if (!first.countries.includes(c)) first.countries.push(c);
     if (job.postedAt > first.postedAt) Object.assign(first, { postedAt: job.postedAt, jobUrl: job.jobUrl });
@@ -54,7 +54,7 @@ export function pick(jobs, { now = Date.now(), days = 7 } = {}) {
 export function newest(jobs, most, perCompany = 3) {
   const count = new Map(), out = [];
   for (const job of jobs) {
-    const k = `${job.system} ${job.board}`, n = count.get(k) ?? 0;
+    const k = plain(job.company), n = count.get(k) ?? 0;
     if (n >= perCompany) continue;
     count.set(k, n + 1); out.push(job);
     if (out.length === most) break;

@@ -3,7 +3,7 @@ export const scene = `<svg viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax 
 <circle class="sun" cx="1376" cy="128" r="34"/>
 <path class="f" d="M0 390Q160 300 330 366T640 340T930 372T1210 318T1440 352V460H0Z"/>
 <path class="s1" d="M0 396H1440V620H0Z"/><path class="s2" d="M0 432Q360 416 720 434T1440 428V620H0Z"/>
-<path class="w" d="M560 424l34-58v58z"/><path class="sh" d="M598 424v-48l24 48z"/><path class="k" d="M546 428h90l-14 15h-62z"/>
+<g class="boat"><path class="w" d="M560 424l34-58v58z"/><path class="sh" d="M598 424v-48l24 48z"/><path class="k" d="M546 428h90l-14 15h-62z"/></g>
 <path class="m" d="M520 620Q700 470 940 448Q1180 420 1440 462V620Z"/>
 <g class="c"><path d="M640 566Q800 484 985 472T1440 492"/><path d="M730 566Q860 506 1010 498T1440 520"/><path d="M820 566Q920 530 1040 524T1440 546"/></g>
 <path class="k" opacity=".18" d="M984 480H1316L1400 508H1040Z"/>
