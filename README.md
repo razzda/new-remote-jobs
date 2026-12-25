@@ -436,6 +436,10 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 
 Both run on Apify and are made by the same people as this list.
 
+## Do it yourself
+
+[How to list any company's open jobs from Greenhouse, Lever and Ashby](https://razzda.github.io/new-remote-jobs/guides/job-board-apis.html), with a small script and what we learned from reading 16,000 job boards.
+
 ## About
 
 Jobs are read once a day from the companies' public job boards on Greenhouse, Lever, Ashby, Teamtailor, Recruitee and Breezy. A job can close during the day. Pay is shown when the company gives it in a separate field. This list is not connected to the companies in it.
