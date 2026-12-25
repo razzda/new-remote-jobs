@@ -43,6 +43,7 @@ if (import.meta.main) {
     rmSync('site', { recursive: true, force: true });
     for (const d of ['site/jobs', 'site/in']) mkdirSync(d, { recursive: true });
     cpSync('assets', 'site/assets', { recursive: true });
+    cpSync('static', 'site', { recursive: true });
     for (const [path, text] of files) writeFileSync(path, text);
     console.log(`${total} remote jobs on ${files.length - 3} pages.`);
   } catch (e) { console.error(e.message); process.exitCode = 1; }
