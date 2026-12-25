@@ -25,6 +25,8 @@ test('puts titles under the right job', () => {
 test('writes pay and places', () => {
   assert.equal(pay(job({ salaryMin: 120000, salaryMax: 150000, salaryCurrency: 'USD', salaryPeriod: 'year' })), '$120k–$150k a year');
   assert.equal(pay(job({ salaryMin: 22.5, salaryCurrency: 'USD', salaryPeriod: 'hour' })), 'from $22.5 an hour');
+  assert.equal(pay(job({ salaryMin: 3e6, salaryMax: 4.25e6, salaryCurrency: 'INR', salaryPeriod: 'year' })), '₹3M–₹4.3M a year');
+  assert.equal(pay(job({ salaryMin: 1, salaryCurrency: 'INR' })), '');
   assert.equal(place(job({ countries: ['US', 'CA', 'DE', 'FR'] })), 'United States, Canada +2');
 });
 test('text from a job board cannot break out of the pages', () => {

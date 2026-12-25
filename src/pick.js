@@ -1,6 +1,7 @@
 import { countryName } from './country.js';
 
-const REPOSTERS = new Set(['lever jobgether', 'lever usasurveyjob']);
+// Left out: job sites that repost, paid surveys, and insurance agencies with thousands of copies of one advert.
+const SKIPPED = new Set(['lever jobgether', 'lever usasurveyjob', 'lever aogarciaagency', 'lever globalelitecareers']);
 const isRemote = job => job.workplace === 'remote' || (job.workplace == null && /\bremote\b/i.test(job.locations.join(' | ')));
 // Standing sign-up forms are not openings.
 const NOT_A_JOB = /\b(talent (pool|community|network)|general (application|interest)|future opportunit|open application|spontaneous|expression of interest|speculative|interested in joining|join our team|test job|do not apply)/i;
@@ -40,7 +41,7 @@ export function pick(jobs, { now = Date.now(), days = 7 } = {}) {
   const found = new Map();
   for (const job of jobs) {
     if (!job.postedAt || job.postedAt < now - days * 864e5 || job.postedAt > now + 864e5) continue;
-    if (!isRemote(job) || REPOSTERS.has(`${job.system} ${job.board}`) || NOT_A_JOB.test(job.title) || !LATIN.test(job.title) || !/^https:\/\//.test(job.jobUrl)) continue;
+    if (!isRemote(job) || SKIPPED.has(`${job.system} ${job.board}`) || NOT_A_JOB.test(job.title) || !LATIN.test(job.title) || !/^https:\/\//.test(job.jobUrl)) continue;
     const key = `${job.system} ${job.board} ${job.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()}`, first = found.get(key);
     if (!first) { found.set(key, { ...job, countries: [...job.countries] }); continue; }
     for (const c of job.countries) if (!first.countries.includes(c)) first.countries.push(c);
@@ -71,10 +72,11 @@ export function byCountry(jobs, atLeast = 15) {
 const SIGN = { USD: '$', EUR: '€', GBP: '£', CAD: 'CA$', AUD: 'A$', INR: '₹' };
 export function pay(job) {
   const { salaryMin: a, salaryMax: b, salaryCurrency: c, salaryPeriod: p } = job;
-  if (a == null && b == null) return '';
-  const money = n => { const t = n >= 10000 ? `${Math.round(n / 1000)}k` : n.toLocaleString('en', { maximumFractionDigits: 2 }); return SIGN[c] ? SIGN[c] + t : `${t}${c ? ` ${c}` : ''}`; };
+  // A number without a period can be anything, from an hour's pay to a placeholder.
+  if ((a == null && b == null) || !p) return '';
+  const money = n => { const t = n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.0', '')}M` : n >= 10000 ? `${Math.round(n / 1000)}k` : n.toLocaleString('en', { maximumFractionDigits: 2 }); return SIGN[c] ? SIGN[c] + t : `${t}${c ? ` ${c}` : ''}`; };
   const range = a != null && b != null && a !== b ? `${money(a)}–${money(b)}` : a != null ? (b == null ? `from ${money(a)}` : money(a)) : `up to ${money(b)}`;
-  return range + (p ? ` ${p === 'hour' ? 'an' : 'a'} ${p}` : '');
+  return `${range} ${p === 'hour' ? 'an' : 'a'} ${p}`;
 }
 export function place(job) {
   const names = job.countries.map(countryName);
