@@ -2,13 +2,13 @@
 
 # New remote jobs, updated every day
 
-**3,264 remote jobs** were posted in the last seven days on the job boards of the companies we follow. This list shows the newest. Every link goes to the company's own job page, not to another job site.
+**3,108 remote jobs** were posted in the last seven days on the job boards of the companies we follow. This list shows the newest. Every link goes to the company's own job page, not to another job site.
 
 Updated 25 December 2026. Easier to read on a phone: **[open the website](https://razzda.github.io/new-remote-jobs/)**.
 
-**By job:** [Software engineer](https://razzda.github.io/new-remote-jobs/jobs/software-engineer.html) (163) · [Frontend developer](https://razzda.github.io/new-remote-jobs/jobs/frontend-developer.html) (10) · [Mobile developer](https://razzda.github.io/new-remote-jobs/jobs/mobile-developer.html) (24) · [DevOps and cloud](https://razzda.github.io/new-remote-jobs/jobs/devops-engineer.html) (28) · [AI and machine learning](https://razzda.github.io/new-remote-jobs/jobs/machine-learning.html) (51) · [Engineering manager](https://razzda.github.io/new-remote-jobs/jobs/engineering-manager.html) (19) · [Solutions engineer](https://razzda.github.io/new-remote-jobs/jobs/solutions-engineer.html) (116) · [Data analyst](https://razzda.github.io/new-remote-jobs/jobs/data-analyst.html) (22) · [Data engineering, science](https://razzda.github.io/new-remote-jobs/jobs/data-engineer.html) (34) · [Security](https://razzda.github.io/new-remote-jobs/jobs/security.html) (89) · [Testing and QA](https://razzda.github.io/new-remote-jobs/jobs/quality-assurance.html) (15) · [Product manager](https://razzda.github.io/new-remote-jobs/jobs/product-manager.html) (98) · [Project and program manager](https://razzda.github.io/new-remote-jobs/jobs/project-manager.html) (69) · [Designer](https://razzda.github.io/new-remote-jobs/jobs/designer.html) (27) · [Marketing](https://razzda.github.io/new-remote-jobs/jobs/marketing.html) (204) · [Writer and editor](https://razzda.github.io/new-remote-jobs/jobs/writer-editor.html) (32) · [Account executive](https://razzda.github.io/new-remote-jobs/jobs/account-executive.html) (160) · [Sales](https://razzda.github.io/new-remote-jobs/jobs/sales.html) (317) · [Customer support](https://razzda.github.io/new-remote-jobs/jobs/customer-support.html) (106) · [Customer success](https://razzda.github.io/new-remote-jobs/jobs/customer-success.html) (74) · [Recruiting and HR](https://razzda.github.io/new-remote-jobs/jobs/recruiter-hr.html) (93) · [Finance and accounting](https://razzda.github.io/new-remote-jobs/jobs/finance-accounting.html) (114) · [Legal and compliance](https://razzda.github.io/new-remote-jobs/jobs/legal.html) (82) · [Healthcare](https://razzda.github.io/new-remote-jobs/jobs/healthcare.html) (115) · [Teaching and training](https://razzda.github.io/new-remote-jobs/jobs/teacher.html) (16) · [Assistant and operations](https://razzda.github.io/new-remote-jobs/jobs/assistant-operations.html) (153)
+**By job:** [Software engineer](https://razzda.github.io/new-remote-jobs/jobs/software-engineer.html) (163) · [Frontend developer](https://razzda.github.io/new-remote-jobs/jobs/frontend-developer.html) (10) · [Mobile developer](https://razzda.github.io/new-remote-jobs/jobs/mobile-developer.html) (24) · [DevOps and cloud](https://razzda.github.io/new-remote-jobs/jobs/devops-engineer.html) (28) · [AI and machine learning](https://razzda.github.io/new-remote-jobs/jobs/machine-learning.html) (51) · [Engineering manager](https://razzda.github.io/new-remote-jobs/jobs/engineering-manager.html) (19) · [Solutions engineer](https://razzda.github.io/new-remote-jobs/jobs/solutions-engineer.html) (116) · [Data analyst](https://razzda.github.io/new-remote-jobs/jobs/data-analyst.html) (22) · [Data engineering, science](https://razzda.github.io/new-remote-jobs/jobs/data-engineer.html) (34) · [Security](https://razzda.github.io/new-remote-jobs/jobs/security.html) (89) · [Testing and QA](https://razzda.github.io/new-remote-jobs/jobs/quality-assurance.html) (15) · [Product manager](https://razzda.github.io/new-remote-jobs/jobs/product-manager.html) (98) · [Project and program manager](https://razzda.github.io/new-remote-jobs/jobs/project-manager.html) (69) · [Designer](https://razzda.github.io/new-remote-jobs/jobs/designer.html) (27) · [Marketing](https://razzda.github.io/new-remote-jobs/jobs/marketing.html) (203) · [Writer and editor](https://razzda.github.io/new-remote-jobs/jobs/writer-editor.html) (32) · [Account executive](https://razzda.github.io/new-remote-jobs/jobs/account-executive.html) (160) · [Sales](https://razzda.github.io/new-remote-jobs/jobs/sales.html) (317) · [Customer support](https://razzda.github.io/new-remote-jobs/jobs/customer-support.html) (100) · [Customer success](https://razzda.github.io/new-remote-jobs/jobs/customer-success.html) (69) · [Recruiting and HR](https://razzda.github.io/new-remote-jobs/jobs/recruiter-hr.html) (93) · [Finance and accounting](https://razzda.github.io/new-remote-jobs/jobs/finance-accounting.html) (109) · [Legal and compliance](https://razzda.github.io/new-remote-jobs/jobs/legal.html) (82) · [Healthcare](https://razzda.github.io/new-remote-jobs/jobs/healthcare.html) (115) · [Teaching and training](https://razzda.github.io/new-remote-jobs/jobs/teacher.html) (16) · [Assistant and operations](https://razzda.github.io/new-remote-jobs/jobs/assistant-operations.html) (147)
 
-**By country:** [United States](https://razzda.github.io/new-remote-jobs/in/united-states.html) (1,863) · [Canada](https://razzda.github.io/new-remote-jobs/in/canada.html) (210) · [United Kingdom](https://razzda.github.io/new-remote-jobs/in/united-kingdom.html) (193) · [Spain](https://razzda.github.io/new-remote-jobs/in/spain.html) (155) · [Germany](https://razzda.github.io/new-remote-jobs/in/germany.html) (135) · [Poland](https://razzda.github.io/new-remote-jobs/in/poland.html) (123) · [Netherlands](https://razzda.github.io/new-remote-jobs/in/netherlands.html) (122) · [Philippines](https://razzda.github.io/new-remote-jobs/in/philippines.html) (117) · [Portugal](https://razzda.github.io/new-remote-jobs/in/portugal.html) (96) · [China](https://razzda.github.io/new-remote-jobs/in/china.html) (90) · [Ireland](https://razzda.github.io/new-remote-jobs/in/ireland.html) (89) · [Hong Kong SAR China](https://razzda.github.io/new-remote-jobs/in/hong-kong-sar-china.html) (83) · [Indonesia](https://razzda.github.io/new-remote-jobs/in/indonesia.html) (79) · [Singapore](https://razzda.github.io/new-remote-jobs/in/singapore.html) (76) · [India](https://razzda.github.io/new-remote-jobs/in/india.html) (75) · [Sweden](https://razzda.github.io/new-remote-jobs/in/sweden.html) (71) · [Brazil](https://razzda.github.io/new-remote-jobs/in/brazil.html) (66) · [Australia](https://razzda.github.io/new-remote-jobs/in/australia.html) (62) · [Mexico](https://razzda.github.io/new-remote-jobs/in/mexico.html) (61) · [Thailand](https://razzda.github.io/new-remote-jobs/in/thailand.html) (58)
+**By country:** [United States](https://razzda.github.io/new-remote-jobs/in/united-states.html) (1,707) · [United Kingdom](https://razzda.github.io/new-remote-jobs/in/united-kingdom.html) (193) · [Canada](https://razzda.github.io/new-remote-jobs/in/canada.html) (173) · [Spain](https://razzda.github.io/new-remote-jobs/in/spain.html) (155) · [Germany](https://razzda.github.io/new-remote-jobs/in/germany.html) (135) · [Poland](https://razzda.github.io/new-remote-jobs/in/poland.html) (123) · [Netherlands](https://razzda.github.io/new-remote-jobs/in/netherlands.html) (122) · [Philippines](https://razzda.github.io/new-remote-jobs/in/philippines.html) (117) · [Portugal](https://razzda.github.io/new-remote-jobs/in/portugal.html) (96) · [China](https://razzda.github.io/new-remote-jobs/in/china.html) (90) · [Ireland](https://razzda.github.io/new-remote-jobs/in/ireland.html) (89) · [Hong Kong SAR China](https://razzda.github.io/new-remote-jobs/in/hong-kong-sar-china.html) (83) · [Indonesia](https://razzda.github.io/new-remote-jobs/in/indonesia.html) (79) · [Singapore](https://razzda.github.io/new-remote-jobs/in/singapore.html) (76) · [India](https://razzda.github.io/new-remote-jobs/in/india.html) (75) · [Sweden](https://razzda.github.io/new-remote-jobs/in/sweden.html) (71) · [Brazil](https://razzda.github.io/new-remote-jobs/in/brazil.html) (66) · [Australia](https://razzda.github.io/new-remote-jobs/in/australia.html) (62) · [Mexico](https://razzda.github.io/new-remote-jobs/in/mexico.html) (61) · [Thailand](https://razzda.github.io/new-remote-jobs/in/thailand.html) (58)
 
 ## Newest
 
@@ -260,7 +260,7 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Social Media Manager](https://jobs.lever.co/doola/bb4647a5-f2f6-47cc-b8d1-3a043e701800) | Doola | Argentina, United States +6 |  | 24 Dec |
 | [Manager, Strategic Sourcing - Marketing, Creative & Production](https://job-boards.greenhouse.io/doordashusa/jobs/8512872) | DoorDash USA | United States |  | 24 Dec |
 | [French Creative UI and Marketing Linguist (US-based)](https://jobs.lever.co/weloglobal/1f8e04a0-b468-4159-b35c-e007db37ad8e) | Weloglobal | United States |  | 24 Dec |
-| [For Parents Who Want Professional Growth Remotely](https://jobs.lever.co/aogarciaagency/824f081f-0019-4c6d-bea0-3637fb988d8a) | Aogarciaagency | United States |  | 24 Dec |
+| [Content Operations Specialist (SEO)](https://betterme.breezy.hr/p/e595ac71d541-content-operations-specialist-seo) | BetterMe | Ukraine |  | 24 Dec |
 
 [More: marketing](https://razzda.github.io/new-remote-jobs/jobs/marketing.html)
 
@@ -313,7 +313,6 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 
 | Job | Company | Where | Pay | Posted |
 | --- | --- | --- | --- | --- |
-| [Work From Home - Part-Time Coverage Support Specialist](https://jobs.lever.co/aogarciaagency/a18fefa1-767c-4171-b42b-893f3ed68c71) | Aogarciaagency | United States |  | 24 Dec |
 | [Technical Support Engineer](https://jobs.lever.co/everbridge/609e4881-475a-42bd-be9b-32b7ac573dfd) | Everbridge | Hungary |  | 24 Dec |
 | [Customer Support Representative (Costa Rica)](https://jobs.ashbyhq.com/owner/155984a8-2879-4f8b-b919-09de4c01e29d) | Owner | Costa Rica |  | 24 Dec |
 | [AI Engineer, Customer Experience](https://job-boards.greenhouse.io/boulevard/jobs/4738075006) | Boulevard | United States |  | 23 Dec |
@@ -321,6 +320,7 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Customer Service Representative (German)](https://davidkennedyrecruitment.teamtailor.com/jobs/8943113-customer-service-representative-german) | David Kennedy Recruitment | Greece |  | 23 Dec |
 | [IT Support Specialist- Chicago, IL](https://boards.greenhouse.io/guidepointsecurity/jobs/6306059004?gh_jid=6306059004) | GuidePoint Security | Remote |  | 23 Dec |
 | [Support Specialist](https://drips.breezy.hr/p/ded4d1d18940-support-specialist) | Drips | United States |  | 23 Dec |
+| [VP, Worldwide Technical Support](https://jobs.ashbyhq.com/ddn/8bfd9687-51e0-47d6-bf84-b57c44fe1647) | Ddn | United States | $228k–$285k a year | 23 Dec |
 
 [More: customer support](https://razzda.github.io/new-remote-jobs/jobs/customer-support.html)
 
@@ -330,12 +330,12 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | --- | --- | --- | --- | --- |
 | [Implementation Specialist (Client Success/Onboarding)](https://ourassistants.breezy.hr/p/06466a4b66b7-implementation-specialist-client-success-onboarding) | OurAssistants | Philippines |  | 24 Dec |
 | [Customer Success Manager (German-Speaking)](https://jobs.ashbyhq.com/deepjudge/379c5ec3-1a50-47fd-9801-9226d1ea08c0) | Deepjudge | United Kingdom |  | 24 Dec |
-| [Work From Home - Part-Time Client Onboarding Specialist](https://jobs.lever.co/aogarciaagency/bb17c799-382c-40a0-bc5f-b8506ed8bb87) | Aogarciaagency | United States, Canada |  | 24 Dec |
 | [Healthcare Compliance Onboarding Specialist](https://snappycx.breezy.hr/p/9bb65e450be1-healthcare-compliance-onboarding-specialist) | SnappyCX | Colombia, Philippines |  | 24 Dec |
 | [Implementation Consultant](https://jobs.ashbyhq.com/upguard/921dabc1-99f5-4b94-bf42-203f5f060c55) | Upguard | United Kingdom, Germany, Ireland |  | 23 Dec |
 | [Customer Success Manager, Mid-Market (Portugese Speaking)](https://jobs.ashbyhq.com/harvey/2134460e-a809-436d-bb53-d7ed8f58b324) | Harvey | Brazil |  | 23 Dec |
 | [Senior Customer Success Manager I, Emerging Markets - Regional Mid-Market (Spanish)](https://careers.toasttab.com/jobs?gh_jid=8501857) | Toast | Remote |  | 23 Dec |
 | [Mission Success/Customer Success Manager - Ongoing Opportunities](https://job-boards.greenhouse.io/yurtsai/jobs/5335998007) | Legion Intelligence | United States |  | 23 Dec |
+| [Customer Success Manager (North America)](https://jobs.ashbyhq.com/omni/80695f2f-f009-412e-9b05-a796f59cdaa9) | Omni | United States | $128k–$180k a year | 23 Dec |
 
 [More: customer success](https://razzda.github.io/new-remote-jobs/jobs/customer-success.html)
 
@@ -361,11 +361,11 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Project Accounting Analyst](https://job-boards.greenhouse.io/apexcompanies/jobs/5520034008) | Apex Companies | Remote |  | 24 Dec |
 | [Solutions Architect - Financial Services](https://job-boards.greenhouse.io/gitlab/jobs/8995480002) | GitLab | United States |  | 24 Dec |
 | [Accountant (US GAAP)](https://laulau.breezy.hr/p/7df3e5fbdffc-accountant-us-gaap) | LauLau Offshore and Nearshore Staffing | Remote | from $15 an hour | 24 Dec |
-| [Work From Home - Part-Time Financial Protection Advisor](https://jobs.lever.co/aogarciaagency/c278eded-c51c-48b4-84da-16fab782e120) | Aogarciaagency | United States |  | 24 Dec |
 | [Accounting Assistant (Construction) - Bilingual (Spanish and English)](https://virtual-construction-assistants.breezy.hr/p/aa6f170e56dc-accounting-assistant-construction-bilingual-spanish-and-english) | Virtual Construction Assistants | Mexico |  | 24 Dec |
 | [Program Manager, Finance – Order-to-Cash Escalations](https://www.samsara.com/company/careers/roles/8433718?gh_jid=8433718) | Samsara | United Kingdom |  | 24 Dec |
 | [SAP Finance Consultant – General Ledger & Process Automation](https://careers.yopeso.com/o/sap-finance-consultant-general-ledger-process-automation) | Yopeso Romania SRL | Romania |  | 24 Dec |
 | [Associate Director, AI Finance Solutions](https://www.revmed.com/careers-list/?gh_jid=8242124003) | Revolution Medicines | United States |  | 23 Dec |
+| [Senior Manager, Financial Crime Investigations & Intelligence](https://jobs.ashbyhq.com/airwallex/2f7dd735-114e-48a8-9cad-4df35708d71b) | Airwallex | United States | $128k–$210k a year | 23 Dec |
 
 [More: finance and accounting](https://razzda.github.io/new-remote-jobs/jobs/finance-accounting.html)
 
@@ -392,7 +392,7 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Couples Therapist](https://jobs.ashbyhq.com/OurRitual/2712ea85-b8e8-4da9-8661-c4acc3d98fb2) | Ourritual | Canada, Argentina, Australia |  | 24 Dec |
 | [Care Navigator- Licensed Nurse - Remote - EST Time Zone - Michigan AND Compact License Required](https://jobs.lever.co/vivo-care/ec8fd43a-7dff-46a6-bb77-9dfb2f2d3d59) | Vivo Care | United States |  | 24 Dec |
 | [Virtual Psychiatric Mental Health Nurse Practitioner (PHMNP)](https://job-boards.greenhouse.io/amaehealth/jobs/4568036009) | Amae Health | United States |  | 23 Dec |
-| [Remote Mental Health Therapist - Virginia](https://gaggle.breezy.hr/p/1ca2985d8092-remote-mental-health-therapist-virginia) | Gaggle Net, Inc. | United States | from $50 | 23 Dec |
+| [Remote Mental Health Therapist - Virginia](https://gaggle.breezy.hr/p/1ca2985d8092-remote-mental-health-therapist-virginia) | Gaggle Net, Inc. | United States |  | 23 Dec |
 | [Assistant Vice President, Clinical Relationship Management](https://job-boards.greenhouse.io/nightingalecollege/jobs/4567781009) | Nightingale Education Group | Remote |  | 23 Dec |
 | [Software Engineer, Medical Devices (AI Task Creation)](https://jobs.ashbyhq.com/g2i/8054fca5-9fd1-49b6-8ab7-713aaa625670) | G2i | Remote |  | 23 Dec |
 | [Outpatient Mental Health Therapist (Texas- Part Time)](https://magnolia-care-services-inc.breezy.hr/p/b991c162b7ba-outpatient-mental-health-therapist-texas-part-time) | Nolia Health | United States | $38–$55 an hour | 23 Dec |
@@ -408,7 +408,7 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Online University Tutor – Help Students Prepare for Winter Semester Exams](https://nachhilfeunterricht.teamtailor.com/jobs/8939934-online-university-tutor-help-students-prepare-for-winter-semester-exams) | Nachhilfeunterricht | Germany |  | 23 Dec |
 | [Freiberuflicher Trainer (m/w/d) für Grundlagen SAP SuccessFactors – Personalwirtschaft (online)](https://comhard.recruitee.com/o/freiberuflicher-trainer-mwd-fur-grundlagen-sap-successfactors-personalwirtschaft-online) | Comhard Gesellschaft für Bildung und Personalentwicklung mbH | Germany |  | 22 Dec |
 | [Tutor](https://futurewhiz.recruitee.com/o/tutor-2) | Futurewhiz | Netherlands |  | 22 Dec |
-| [Instructional Designer, Customer Education & Enablement (Manila)](https://jobs.ashbyhq.com/creatoriq/cfcf57fb-08a0-4c43-9a5c-c180730b5c6d) | Creatoriq | Philippines | 1619k PHP–1981k PHP a year | 21 Dec |
+| [Instructional Designer, Customer Education & Enablement (Manila)](https://jobs.ashbyhq.com/creatoriq/cfcf57fb-08a0-4c43-9a5c-c180730b5c6d) | Creatoriq | Philippines | 1.6M PHP–2M PHP a year | 21 Dec |
 | [Tutor Educator February 2027](https://jobs.ashbyhq.com/ignite-reading/3c6110b5-6c75-400b-8a2a-c2c311d4e8c3) | Ignite Reading | United States | $20 an hour | 21 Dec |
 | [Instructional Designer, OSINT Training – TRM Academy](https://jobs.ashbyhq.com/trm-labs/7299a0d3-527f-4119-8d6a-7b64a020b169) | Trm Labs | United States, Canada +9 |  | 19 Dec |
 
@@ -423,9 +423,9 @@ Updated 25 December 2026. Easier to read on a phone: **[open the website](https:
 | [Executive Assistant](https://laulau.breezy.hr/p/6bc0f5fa8dc7-executive-assistant) | LauLau Offshore and Nearshore Staffing | Remote | from $11.5 an hour | 24 Dec |
 | [Sr. Linux Administrator](https://job-boards.greenhouse.io/apiphani/jobs/5230571007) | apiphani | United States |  | 24 Dec |
 | [Sales-Driven Personal Assistant (Freelance)](https://jobs.lever.co/distro/59cecf3b-d0b9-424e-95e1-0ca7d3aa833a) | Distro | Poland | €24k–€34k a year | 24 Dec |
-| [Work From Home - Part-Time Client Care Coordinator](https://jobs.lever.co/aogarciaagency/062c6d67-acea-431e-8a61-00fce76df6af) | Aogarciaagency | United States |  | 24 Dec |
 | [Content Operations Specialist (SEO)](https://betterme.breezy.hr/p/e595ac71d541-content-operations-specialist-seo) | BetterMe | Ukraine |  | 24 Dec |
 | [Accounting Assistant (Construction) - Bilingual (Spanish and English)](https://virtual-construction-assistants.breezy.hr/p/aa6f170e56dc-accounting-assistant-construction-bilingual-spanish-and-english) | Virtual Construction Assistants | Mexico |  | 24 Dec |
+| [QA Coordinator](https://job-boards.greenhouse.io/aegisventures/jobs/4738527006) | Aegis Ventures | United States |  | 23 Dec |
 
 [More: assistant and operations](https://razzda.github.io/new-remote-jobs/jobs/assistant-operations.html)
 
