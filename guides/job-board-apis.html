@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to list any company&#39;s open jobs</title>
+<meta name="description" content="Greenhouse, Lever and Ashby all publish their job boards as JSON. A small script, and what we learned from reading 16,000 of them."><link rel="canonical" href="https://razzda.github.io/new-remote-jobs/guides/job-board-apis.html"><meta property="og:type" content="article"><meta property="og:title" content="How to list any company&#39;s open jobs"><meta property="og:description" content="Greenhouse, Lever and Ashby all publish their job boards as JSON. A small script, and what we learned from reading 16,000 of them."><meta property="og:image" content="https://razzda.github.io/new-remote-jobs/assets/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8l7-6 7 6v7H1z' fill='%23c20f71'/%3E%3C/svg%3E"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="hero small"><svg viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle class="sun" cx="1376" cy="128" r="34"/>
+<path class="f" d="M0 390Q160 300 330 366T640 340T930 372T1210 318T1440 352V460H0Z"/>
+<path class="s1" d="M0 396H1440V620H0Z"/><path class="s2" d="M0 432Q360 416 720 434T1440 428V620H0Z"/>
+<g class="boat"><path class="w" d="M560 424l34-58v58z"/><path class="sh" d="M598 424v-48l24 48z"/><path class="k" d="M546 428h90l-14 15h-62z"/></g>
+<path class="m" d="M520 620Q700 470 940 448Q1180 420 1440 462V620Z"/>
+<g class="c"><path d="M640 566Q800 484 985 472T1440 492"/><path d="M730 566Q860 506 1010 498T1440 520"/><path d="M820 566Q920 530 1040 524T1440 546"/></g>
+<path class="k" opacity=".18" d="M984 480H1316L1400 508H1040Z"/>
+<path class="w" d="M984 292H1210V482H984Z"/><path class="sh" d="M1210 292H1314V482H1210Z"/>
+<path class="k" d="M962 298L1030 214H1262L1210 298Z"/><path class="k" opacity=".82" d="M1262 214L1336 298H1210Z"/><path class="sh" d="M1064 176h34v58h-34z"/><path class="k" d="M1058 168h46v12h-46z"/>
+<path class="k" d="M1006 324H1140V446H1006Z"/><path class="g" d="M1013 331H1133V439H1013Z"/>
+<path class="r" d="M1032 439Q1032 394 1058 390Q1084 394 1086 439Z"/><circle class="sk" cx="1059" cy="374" r="16"/><path class="k" d="M1042 374Q1040 354 1060 354T1077 368Q1062 366 1054 370Q1048 372 1048 384Z"/>
+<path class="k" d="M1084 424H1118L1126 396H1129L1121 430H1084Z"/><path class="w" d="M1007 430H1139V440H1007Z"/>
+<path class="r" d="M1158 356H1196V482H1158Z"/><circle class="w" cx="1189" cy="422" r="3"/>
+<path class="k" d="M1238 330H1286V386H1238Z"/><path class="g" d="M1243 335H1281V381H1243Z"/><path class="k" d="M1260 335h4v46h-4z"/>
+<path class="l" d="M0 560Q300 520 640 566T1180 540T1440 552V620H0Z"/>
+</svg><div class="wrap"><a class="home" href="../">New remote jobs</a><h1>How to list any company&#39;s open jobs</h1><p>Greenhouse, Lever and Ashby all publish their job boards as JSON. A small script, and what we learned from reading 16,000 of them.</p></div></header>
+<main><article class="wrap"><p>Look at the careers page of almost any startup and you'll see a job list that somebody else hosts. The address says jobs.lever.co, or jobs.ashbyhq.com, or job-boards.greenhouse.io. Behind that page there is usually a plain JSON address with the same jobs in it. No login, no key, no headless browser.</p>
+<p>We read about 16,000 of these boards every night. On Christmas morning 2026 that took 23 minutes, found 407,128 open jobs and cost eight and a half cents. This is how to do it for one company, and what goes wrong when you do it for all of them.</p>
+
+<h2>Three addresses worth knowing</h2>
+<p>Swap the company name at the end and open them in a browser.</p>
+<pre><code>Greenhouse  https://boards-api.greenhouse.io/v1/boards/gitlab/jobs
+Lever       https://api.lever.co/v0/postings/aledade?mode=json
+Ashby       https://api.ashbyhq.com/posting-api/job-board/supabase?includeCompensation=true</code></pre>
+<p>The name is the one in the careers page address. It isn't always the company's own name. Sourcegraph, for example, is "sourcegraph91".</p>
+
+<h2>One script for all three</h2>
+<p>This needs Node 18 or newer and nothing else.</p>
+<pre><code>// List a company's open jobs. Run: node list-open-jobs.mjs greenhouse gitlab
+const boards = {
+  greenhouse: {
+    url: name => `https://boards-api.greenhouse.io/v1/boards/${name}/jobs`,
+    read: data => data.jobs.map(j => ({ title: j.title, place: j.location?.name, posted: j.first_published, url: j.absolute_url })),
+  },
+  lever: {
+    url: name => `https://api.lever.co/v0/postings/${name}?mode=json`,
+    read: data => data.map(j => ({ title: j.text, place: j.categories?.location, posted: new Date(j.createdAt).toISOString(), url: j.hostedUrl })),
+  },
+  ashby: {
+    url: name => `https://api.ashbyhq.com/posting-api/job-board/${name}?includeCompensation=true`,
+    read: data => data.jobs.map(j => ({ title: j.title, place: j.location, posted: j.publishedAt, url: j.jobUrl })),
+  },
+};
+
+const [system, name] = process.argv.slice(2);
+const board = boards[system];
+if (!board || !name) throw new Error('Usage: node list-open-jobs.mjs greenhouse|lever|ashby company');
+const answer = await fetch(board.url(encodeURIComponent(name)));
+if (!answer.ok) throw new Error(`${name} on ${system}: HTTP ${answer.status}`);
+console.table(board.read(await answer.json()));</code></pre>
+<p>That covers most people who only want to watch a handful of companies. Put it in a cron job, compare with yesterday's list, and you have a job alert.</p>
+
+<h2>Where it gets messy</h2>
+
+<h3>"Too many requests" is about the system, not the company</h3>
+<p>All those boards sit behind the same few servers. In our first full run we treated each board on its own: if one refused, we tried it again and moved on to the next. As far as we can tell, we kept knocking while the whole system was asking us to stop. We finished with 12,703 boards out of 18,208.</p>
+<p>Now one refusal pauses every read on that system, and we carry on more slowly afterwards. The next run got 16,234. Lever also says what it wants in its robots.txt, which is one request a second. That's most of our 23 minutes, and it's a fair price for free data.</p>
+
+<h3>"Remote" is not a place</h3>
+<p>One in ten of the newest remote jobs on our list gives no country at all. Others say "US-Remote", or "Remote, Israel; Remote, Poland", or name a town and leave the country to you. You need a list of country names, a list of regions, and some humility. An early version of ours read "Latin America" as the United States, because it had "America" in it.</p>
+
+<h3>Pay is there, just not where you look</h3>
+<p>Only about a quarter of the newest remote jobs have pay in a field of its own. Many more write it in the text. When we read the text as well, 72 of 100 US data analyst jobs turned out to state their pay.</p>
+<ul>
+<li>Lever has <code>salaryRange</code>. Ashby has <code>compensation</code>, if you ask for it in the address.</li>
+<li>Greenhouse only gives pay ranges when you ask for a single job with <code>?pay_transparency=true</code>.</li>
+<li>Don't trust the numbers blindly. We've met a salary of ₹1, and hourly pay marked as yearly, which makes for a job at $60 a year.</li>
+</ul>
+
+<h3>Not every board belongs to an employer</h3>
+<p>We searched for remote designers and got 30 results. Twelve came from the same "company", a job site that copies other companies' openings to a board of its own. GitLab's two designer jobs were in there twice, once from GitLab and once from the copier. If your numbers look too good, count jobs per company and look at the top of the list. That's also where we found a site with nothing but paid surveys.</p>
+
+<h3>One job, forty postings</h3>
+<p>A company that hires the same person in forty towns often posts forty jobs. Group by company and title, and keep the towns as a list. Otherwise one eager employer fills your whole page.</p>
+
+<h3>Closed jobs vanish without a word</h3>
+<p>Nothing tells you a job has closed. It's simply missing next time. If a board fails to load, that looks the same as every job being closed, so keep the old ones until you've read the board properly.</p>
+
+<h2>Finding the companies</h2>
+<p>There's no official list of boards. For a few companies, open their careers page and look at the address. For many, start from an open list. Ours builds on <a href="https://github.com/veresk06/open-ats-feed">open-ats-feed</a>, which has about 18,000 boards and an MIT licence. Expect some of them to be gone.</p>
+
+<h2>If you'd rather not build it</h2>
+<p>The newest remote jobs are free to browse <a href="../">on this site</a>, by type of job and by country. If you need the lot, with filters and the full text, that's what our two paid tools below are for. And if you only follow ten companies, use the script. You don't need us.</p>
+</article><section class="offer"><div class="wrap"><div><h2>Need the full list?</h2><p>This page shows the newest few. Our two search tools go through every opening and give you pay, skills, seniority and the full job text, as a spreadsheet or through an API. You pay per job.</p></div><div><a href="https://apify.com/coppery_guardian/remote-jobs">Remote Jobs on Apify<small>Every remote opening, by title and country</small></a><a href="https://apify.com/coppery_guardian/company-jobs">Career Site Jobs on Apify<small>Office and hybrid jobs too</small></a></div></div></section></main>
+<footer class="wrap"><p>This page is made by the people behind the two tools above. It is not connected to Greenhouse, Lever or Ashby.</p></footer></body></html>
