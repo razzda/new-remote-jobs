@@ -38,6 +38,7 @@ export const GUIDES = [
   { path: 'guides/job-board-apis.html', short: "List a company's open jobs" },
   { path: 'guides/shopify-store-list.html', short: 'Get a list of Shopify stores' },
   { path: 'guides/businesses-without-a-website.html', short: 'Find businesses without a website' },
+  { path: 'guides/no-website-by-city.html', short: 'US cities with the most businesses without a website' },
 ];
 /** The box at the end of an article, for one tool with two ways in. */
 export const offerFor = ({ heading, text, links }) => `<section class="offer"><div class="wrap"><div><h2>${esc(heading)}</h2><p>${esc(text)}</p></div><div>${links.map(([url, name, about]) => `<a href="${esc(url)}">${esc(name)}<small>${esc(about)}</small></a>`).join('')}</div></div></section>`;
