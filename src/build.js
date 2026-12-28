@@ -1,9 +1,22 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readLines, unpack } from './index-file.js';
 import { byCountry, byRole, newest, pick } from './pick.js';
-import { article, page, readme } from './render.js';
+import { article, offerFor, page, readme } from './render.js';
 
 const DAYS = 7, PER_PAGE = 60;
+
+const STORE = 'https://apify.com/coppery_guardian';
+/** The guides that lead to the two tools for lists of shops and businesses. */
+export function newGuides(base) {
+  const read = f => readFileSync(new URL(`../guides/${f}`, import.meta.url), 'utf8'), code = read('is-it-shopify.mjs').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const about = 'This page is made by the people behind the tool above.';
+  return [
+    ['site/guides/shopify-store-list.html', article({ base, path: 'guides/shopify-store-list.html', title: 'How to get a list of Shopify stores', intro: 'Shopify has no public list. Here is how to make one yourself, with a small script, and what we learned from opening 1,121 shops.', body: read('shopify-store-list.html').replace('{{code}}', () => code), about: `${about} It is not connected to Shopify.`,
+      offer: offerFor({ heading: 'Need a few hundred stores?', text: 'Our tool opens the shops of a whole country for you and gives you those on Shopify, WooCommerce or 22 other systems, as a spreadsheet. You pay per store delivered.', links: [[`${STORE}/webshop-leads`, 'Shopify Store Leads on Apify', 'Any country, 24 shop systems'], [`${STORE}/webshop-leads/examples/shopify-stores-in-the-united-states`, 'Shopify stores in the US', 'Ready to run, 50 stores with email']] }) })],
+    ['site/guides/businesses-without-a-website.html', article({ base, path: 'guides/businesses-without-a-website.html', title: 'How to find businesses without a website', intro: 'We counted 27,475 listings in Austin, Chicago and Miami to see which trades lack a website, and how many of those are real leads.', body: read('businesses-without-a-website.html'), about,
+      offer: offerFor({ heading: 'Need a whole town?', text: 'Our tool finds businesses of any trade in any town, tries to find the website they may have, and lists the ones without. You pay per business delivered.', links: [[`${STORE}/local-business-leads`, 'No-Website Leads on Apify', 'Any trade, any town'], [`${STORE}/local-business-leads/examples/plumbers-without-a-website`, 'Plumbers in Texas', 'Ready to run, with phone numbers']] }) })],
+  ];
+}
 
 /** Makes every page from the jobs. Returns [path, text] pairs. */
 export function makePages(all, { base, builtAt, now = builtAt }) {
@@ -17,6 +30,7 @@ export function makePages(all, { base, builtAt, now = builtAt }) {
   const read = f => readFileSync(new URL(`../guides/${f}`, import.meta.url), 'utf8');
   const code = read('list-open-jobs.mjs').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;');
   files.push(['site/guides/job-board-apis.html', article({ base, path: 'guides/job-board-apis.html', title: "How to list any company's open jobs", intro: 'Greenhouse, Lever and Ashby all publish their job boards as JSON. A small script, and what we learned from reading 16,000 of them.', body: read('job-board-apis.html').replace('{{code}}', () => code) })]);
+  files.push(...newGuides(base));
   const pages = files.map(([f]) => f.slice(5)).map(p => (p === 'index.html' ? '' : p));
   files.push(['site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${base}${p}</loc><lastmod>${new Date(builtAt).toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`]);
   files.push(['site/.nojekyll', '']);

@@ -30,19 +30,27 @@ export function page({ title, heading, intro, jobs, base, path, up = '', builtAt
 <body><header class="hero${front ? '' : ' small'}">${scene}<div class="wrap"><a class="home" href="${up || './'}">New remote jobs</a><h1>${esc(heading)}</h1><p>${esc(intro)}</p></div></header>
 <main><div class="wrap">${front ? `<h2>Pick your line of work</h2>${links(roles, 'jobs/')}` : ''}<h2>${front ? 'Posted most recently' : 'Newest first'}</h2>${byDay(jobs)}</div>
 ${OFFER}<div class="wrap">${front ? '' : `<h2>Other lines of work</h2>${links(roles, `${up}jobs/`)}`}${countries.length ? `<h2>By country</h2>${links(countries, `${up}in/`)}` : ''}</div></main>
-<footer class="wrap"><p><a href="${up}guides/job-board-apis.html">How to list a company's open jobs yourself</a></p><p>Updated ${long(builtAt)}. Jobs are read once a day from the companies' public job boards, and every link goes to the company's own job page. A job can close during the day. This page is made by the people behind the two tools above and is not connected to the companies listed.</p></footer></body></html>
+<footer class="wrap"><p>Guides: ${GUIDES.map(g => `<a href="${up}${g.path}">${esc(g.short)}</a>`).join(' · ')}</p><p>Updated ${long(builtAt)}. Jobs are read once a day from the companies' public job boards, and every link goes to the company's own job page. A job can close during the day. This page is made by the people behind the two tools above and is not connected to the companies listed.</p></footer></body></html>
 `;
 }
 
+export const GUIDES = [
+  { path: 'guides/job-board-apis.html', short: "List a company's open jobs" },
+  { path: 'guides/shopify-store-list.html', short: 'Get a list of Shopify stores' },
+  { path: 'guides/businesses-without-a-website.html', short: 'Find businesses without a website' },
+];
+/** The box at the end of an article, for one tool with two ways in. */
+export const offerFor = ({ heading, text, links }) => `<section class="offer"><div class="wrap"><div><h2>${esc(heading)}</h2><p>${esc(text)}</p></div><div>${links.map(([url, name, about]) => `<a href="${esc(url)}">${esc(name)}<small>${esc(about)}</small></a>`).join('')}</div></div></section>`;
+
 /** An article, in the same frame as the lists. `body` is our own HTML. */
-export function article({ title, intro, body, base, path }) {
+export function article({ title, intro, body, base, path, offer = OFFER, about = 'This page is made by the people behind the two tools above. It is not connected to Greenhouse, Lever or Ashby.' }) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
 <meta name="description" content="${esc(intro)}"><link rel="canonical" href="${esc(base + path)}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(intro)}"><meta property="og:image" content="${esc(base)}assets/banner.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${ICON}"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><header class="hero small">${scene}<div class="wrap"><a class="home" href="../">New remote jobs</a><h1>${esc(title)}</h1><p>${esc(intro)}</p></div></header>
-<main><article class="wrap">${body}</article>${OFFER}</main>
-<footer class="wrap"><p>This page is made by the people behind the two tools above. It is not connected to Greenhouse, Lever or Ashby.</p></footer></body></html>
+<main><article class="wrap">${body}</article>${offer}</main>
+<footer class="wrap"><p>${about}</p><p>More guides: ${GUIDES.filter(g => g.path !== path).map(g => `<a href="../${g.path}">${esc(g.short)}</a>`).join(' · ')}</p></footer></body></html>
 `;
 }
 
