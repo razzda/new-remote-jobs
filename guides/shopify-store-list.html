@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to get a list of Shopify stores</title>
+<meta name="description" content="Shopify has no public list. Here is how to make one yourself, with a small script, and what we learned from opening 1,121 shops."><link rel="canonical" href="https://razzda.github.io/new-remote-jobs/guides/shopify-store-list.html"><meta property="og:type" content="article"><meta property="og:title" content="How to get a list of Shopify stores"><meta property="og:description" content="Shopify has no public list. Here is how to make one yourself, with a small script, and what we learned from opening 1,121 shops."><meta property="og:image" content="https://razzda.github.io/new-remote-jobs/assets/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8l7-6 7 6v7H1z' fill='%23c20f71'/%3E%3C/svg%3E"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="hero small"><svg viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<circle class="sun" cx="1376" cy="128" r="34"/>
+<path class="f" d="M0 390Q160 300 330 366T640 340T930 372T1210 318T1440 352V460H0Z"/>
+<path class="s1" d="M0 396H1440V620H0Z"/><path class="s2" d="M0 432Q360 416 720 434T1440 428V620H0Z"/>
+<g class="boat"><path class="w" d="M560 424l34-58v58z"/><path class="sh" d="M598 424v-48l24 48z"/><path class="k" d="M546 428h90l-14 15h-62z"/></g>
+<path class="m" d="M520 620Q700 470 940 448Q1180 420 1440 462V620Z"/>
+<g class="c"><path d="M640 566Q800 484 985 472T1440 492"/><path d="M730 566Q860 506 1010 498T1440 520"/><path d="M820 566Q920 530 1040 524T1440 546"/></g>
+<path class="k" opacity=".18" d="M984 480H1316L1400 508H1040Z"/>
+<path class="w" d="M984 292H1210V482H984Z"/><path class="sh" d="M1210 292H1314V482H1210Z"/>
+<path class="k" d="M962 298L1030 214H1262L1210 298Z"/><path class="k" opacity=".82" d="M1262 214L1336 298H1210Z"/><path class="sh" d="M1064 176h34v58h-34z"/><path class="k" d="M1058 168h46v12h-46z"/>
+<path class="k" d="M1006 324H1140V446H1006Z"/><path class="g" d="M1013 331H1133V439H1013Z"/>
+<path class="r" d="M1032 439Q1032 394 1058 390Q1084 394 1086 439Z"/><circle class="sk" cx="1059" cy="374" r="16"/><path class="k" d="M1042 374Q1040 354 1060 354T1077 368Q1062 366 1054 370Q1048 372 1048 384Z"/>
+<path class="k" d="M1084 424H1118L1126 396H1129L1121 430H1084Z"/><path class="w" d="M1007 430H1139V440H1007Z"/>
+<path class="r" d="M1158 356H1196V482H1158Z"/><circle class="w" cx="1189" cy="422" r="3"/>
+<path class="k" d="M1238 330H1286V386H1238Z"/><path class="g" d="M1243 335H1281V381H1243Z"/><path class="k" d="M1260 335h4v46h-4z"/>
+<path class="l" d="M0 560Q300 520 640 566T1180 540T1440 552V620H0Z"/>
+</svg><div class="wrap"><a class="home" href="../">New remote jobs</a><h1>How to get a list of Shopify stores</h1><p>Shopify has no public list. Here is how to make one yourself, with a small script, and what we learned from opening 1,121 shops.</p></div></header>
+<main><article class="wrap"><p>Shopify doesn't publish a list of its stores. Every list you can buy or download was put together by somebody who visited a lot of websites and wrote down which ones run on Shopify. You can do the same, and for a small list you don't need to pay anyone.</p>
+<p>On Christmas Eve 2026 we did it for Denmark. We opened 1,121 Danish shop websites and stopped at 50 Shopify stores. It took three minutes. All 50 came with a phone number and 41 with an email address. Here is how it works, from the quick way to the thorough one.</p>
+
+<h2>For a handful: ask Google</h2>
+<p>Every Shopify store starts out with an address that ends in myshopify.com, and some of them get indexed. Search for that address together with a product or a town:</p>
+<pre><code>site:myshopify.com "running shoes"
+"powered by Shopify" "Copenhagen"</code></pre>
+<p>It's free and it's fine for ten stores. But you get the ones that never tidied up after themselves: test shops, abandoned shops, shops that left the "powered by" line in the footer. A store that has been properly set up often shows in neither search.</p>
+
+<h2>For one store: look at the page</h2>
+<p>Open the store, view the page source and search for <code>cdn.shopify.com</code> or <code>/cdn/shop/</code>. Shopify serves pictures and styles from those two places, so a normal store has at least one of them.</p>
+
+<h2>For a list of shops you already have</h2>
+<p>This script does the same check for as many websites as you give it. It needs Node 18 or newer and nothing else.</p>
+<pre><code>// Which of these websites run on Shopify? Run: node is-it-shopify.mjs shop-one.com shop-two.com
+for (const site of process.argv.slice(2)) {
+  try {
+    const answer = await fetch(site.startsWith('http') ? site : `https://${site}`, { signal: AbortSignal.timeout(15000) });
+    const page = await answer.text();
+    const shopify = /cdn\.shopify\.com|\/cdn\/shop\//i.test(page);
+    console.log(site, answer.ok ? (shopify ? 'Shopify' : 'something else') : `HTTP ${answer.status}`);
+  } catch (error) {
+    console.log(site, 'did not answer');
+  }
+}</code></pre>
+
+<h2>Where do you get the websites from?</h2>
+<p>This is the hard part, and it's where paid lists earn their money. The best free source we've found is <a href="https://overturemaps.org">Overture Maps</a>, an open collection of about 99 million businesses and places, with websites for many of them. It's updated every month, and you can download it without an account.</p>
+<p>Pick the shops in your country, keep the ones with a website, and run the check on each. Expect to open far more than you keep. In our Danish run about one in 22 was on Shopify. In a separate run we took shops on any system, and of those 50 only 4 were Shopify, while 31 were WooCommerce.</p>
+<p>There is a gap you should know about. A store that sells only online, and isn't listed as a business anywhere, won't be in there.</p>
+
+<h2>What goes wrong</h2>
+
+<h3>Old lists are full of dead stores</h3>
+<p>Shops close, move to another system or let their domain expire. A list that was right last year isn't right today, and nothing in the file tells you which rows have gone bad. Check again shortly before you use it.</p>
+
+<h3>A shop system doesn't make it a shop</h3>
+<p>In our first test, 2 of 50 "webshops" sold nothing. They had a shop plug-in installed and had never used it. Look for a cart or a product before you count one.</p>
+
+<h3>Some sites won't let you in</h3>
+<p>Larger stores often refuse automated visits. Take the no and move on. If you need that one store, open it in your browser.</p>
+
+<h3>Email addresses need care</h3>
+<p>Keep to shared mailboxes such as info@ and leave out people's own. Then check the rules before you write. In the United States, <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">the CAN-SPAM Act covers email to businesses too</a>. Some countries go further, and Denmark, for one, wants consent first.</p>
+
+<h2>When a paid list makes sense</h2>
+<p>If you want revenue estimates, installed apps or years of history, a script won't give you that. Store Leads <a href="https://coldiq.com/blog/storeleads-pricing">starts at $75 a month</a> and <a href="https://builtwith.com/plans">BuiltWith at $295</a>. That's reasonable if you use it every week, and a lot if you need 200 stores once.</p>
+<p>For that second case we made the tool below. It does what this guide describes: you choose a country, it opens each shop while you wait, and you pay for the stores you get, from $4.20 per 1,000. There are no revenue figures in it. And if you need ten stores, use Google and the script. You don't need us.</p>
+</article><section class="offer"><div class="wrap"><div><h2>Need a few hundred stores?</h2><p>Our tool opens the shops of a whole country for you and gives you those on Shopify, WooCommerce or 22 other systems, as a spreadsheet. You pay per store delivered.</p></div><div><a href="https://apify.com/coppery_guardian/webshop-leads">Shopify Store Leads on Apify<small>Any country, 24 shop systems</small></a><a href="https://apify.com/coppery_guardian/webshop-leads/examples/shopify-stores-in-the-united-states">Shopify stores in the US<small>Ready to run, 50 stores with email</small></a></div></div></section></main>
+<footer class="wrap"><p>This page is made by the people behind the tool above. It is not connected to Shopify.</p><p>More guides: <a href="../guides/job-board-apis.html">List a company&#39;s open jobs</a> · <a href="../guides/businesses-without-a-website.html">Find businesses without a website</a> · <a href="../guides/no-website-by-city.html">US cities with the most businesses without a website</a></p></footer></body></html>
